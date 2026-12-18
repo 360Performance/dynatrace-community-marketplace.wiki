@@ -3,6 +3,17 @@ The Community Marketplace is a Dynatrace app that installs, updates and uninstal
 
 It was started by [360Performance](https://360performance.net) and is open to all Dynatrace enthusiasts. The apps in it are provided, shared and maintained by the community. The marketplace itself only finds and installs them.
 
+**Contents**
+
+- [Who it is for](#who-it-is-for)
+- [What it provides](#what-it-provides)
+- [Installing the marketplace](#installing-the-marketplace)
+- [How to get access to the apps](#how-to-get-access-to-the-apps)
+  - [Requesting Access to private Apps](#requesting-access-to-private-apps)
+- [How to add your own app](#how-to-add-your-own-app)
+- [Getting your Apps or Apps Collection added to the curated sources](#getting-your-apps-or-apps-collection-added-to-the-curated-sources)
+- [Contributing and licence](#contributing-and-licence)
+
 ## Who it is for
 
 - **Dynatrace users and administrators** who want to use community apps in their environment, keep them up to date and remove them again, from inside Dynatrace.
