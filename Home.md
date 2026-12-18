@@ -1,12 +1,12 @@
 # Community Marketplace
 
-The Community Marketplace is a Dynatrace app that installs, updates and uninstalls other Dynatrace apps. It lets the Dynatrace community share apps with each other, without everyone having to build them from source.
+The Community Marketplace is a Dynatrace app that installs, updates and uninstalls other community-provided Dynatrace apps. It lets the Dynatrace community share apps with each other, without everyone having to build them from source or passing around release bundles.
 
 It was started by [360Performance](https://360performance.net) and is open to all Dynatrace enthusiasts. The apps in it are provided, shared and maintained by the community. The marketplace itself only finds and installs them.
 
 ## Who it is for
 
-- **Dynatrace users and administrators** who want to try community apps in their environment, keep them up to date and remove them again, from inside Dynatrace.
+- **Dynatrace users and administrators** who want to use community apps in their environment, keep them up to date and remove them again, from inside Dynatrace.
 - **App builders** who want to share an app they built, without publishing it through another channel.
 - **Teams with private apps** who want one place to install and update apps from their own private repositories.
 
@@ -30,7 +30,7 @@ An environment administrator then needs to:
 - allow `api.github.com` and the host GitHub redirects release downloads to (currently `release-assets.githubusercontent.com`) under **Settings → General → External requests**, and
 - give the users the app's permissions, for example through an IAM policy for their group. The permissions are listed on the app's Help page.
 
-After this first install, the marketplace can update itself: add its repository as a source and press **Update**. The [README](https://github.com/360Performance/dynatrace-community-marketplace#readme) has the details.
+After this first install, the marketplace can update itself: its own repository is added as a curated source. Press  **Update** if a new release of the marketplace shows up. The [README](https://github.com/360Performance/dynatrace-community-marketplace#readme) has the details.
 
 ## How to get access to the apps
 
