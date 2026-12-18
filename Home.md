@@ -38,9 +38,9 @@ Which apps you can see depends on where their repositories are.
 
 | App repository | What you need |
 | --- | --- |
-| **Public** on GitHub | Add the organisation, user or repository as a source, or switch on a curated source. A GitHub access token is optional, but without one GitHub allows only 60 requests per hour, which is not enough for an organisation. |
-| **Private** on GitHub | The owner has to give you access to the repository. Add it as a source together with a GitHub access token that can read it. The token is stored as a secret that only the app's functions can read. |
-| **Curated** private sources | These are marked as private in the curated list. You switch the source on and add your own token. |
+| **Curated** list of sources | These are repositories or organisations that have been added by the marketplace maintainers (e.g. the Marketplace App Repository itself. Very popular repositories might be included in the curated list. |
+| **Public** on GitHub | Add the organisation, user or repository as a source, or switch on a curated source. A GitHub access token is generally not required but if you have an access token all repositories within an organisation will be scanned - even private ones.|
+| **Private** on GitHub | The owner has to give you access to the repository. Add it as a source together with a GitHub access token that can read it. If the app maintainer decides to limit access to their repository you need to request a token from them (e.g. for beta test access or early access. |
 
 Notes:
 
