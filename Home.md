@@ -1,1 +1,90 @@
-Welcome to the dynatrace-community-marketplace wiki!
+# Community Marketplace
+
+The Community Marketplace is a Dynatrace app that installs, updates and uninstalls other Dynatrace apps. It lets the Dynatrace community share apps with each other, without everyone having to build them from source.
+
+It was started by [360Performance](https://360performance.net) and is open to all Dynatrace enthusiasts. The apps in it are provided, shared and maintained by the community. The marketplace itself only finds and installs them.
+
+## Who it is for
+
+- **Dynatrace users and administrators** who want to try community apps in their environment, keep them up to date and remove them again, from inside Dynatrace.
+- **App builders** who want to share an app they built, without publishing it through another channel.
+- **Teams with private apps** who want one place to install and update apps from their own private repositories.
+
+## What it provides
+
+- **Sources.** You add GitHub organisations, users or single repositories as sources. The marketplace scans them and lists the Dynatrace apps it finds, with icon, description, repository and latest release.
+- **One-click install and update.** An app that is not installed shows **Install**. When a newer release exists, it shows **Update**.
+- **Upload app.** You can also install a `.zip` bundle you have on your computer.
+- **Manage.** The apps installed in your environment, with their version, source and status. You can update them or uninstall them after a confirmation.
+- **Curated list.** A list of sources maintained by hand in the [sources repository](https://github.com/360Performance/dynatrace-community-marketplace-sources). Curated sources are off by default and you switch them on yourself.
+- **Check mark.** A release that carries a `marketplace-manifest.json` has passed the marketplace's checks. This is not a security review, so decide yourself which sources to trust.
+
+## Installing the marketplace
+
+1. Download the zip from the [latest release](https://github.com/360Performance/dynatrace-community-marketplace/releases/latest). Don't unpack it.
+2. In Dynatrace, open **Dynatrace Hub**, go to **Manage** and choose **Upload app**.
+3. Open **Community Marketplace** from the launcher.
+
+An environment administrator then needs to:
+
+- allow `api.github.com` and the host GitHub redirects release downloads to (currently `release-assets.githubusercontent.com`) under **Settings → General → External requests**, and
+- give the users the app's permissions, for example through an IAM policy for their group. The permissions are listed on the app's Help page.
+
+After this first install, the marketplace can update itself: add its repository as a source and press **Update**. The [README](https://github.com/360Performance/dynatrace-community-marketplace#readme) has the details.
+
+## How to get access to the apps
+
+Which apps you can see depends on where their repositories are.
+
+| App repository | What you need |
+| --- | --- |
+| **Public** on GitHub | Add the organisation, user or repository as a source, or switch on a curated source. A GitHub access token is optional, but without one GitHub allows only 60 requests per hour, which is not enough for an organisation. |
+| **Private** on GitHub | The owner has to give you access to the repository. Add it as a source together with a GitHub access token that can read it. The token is stored as a secret that only the app's functions can read. |
+| **Curated** private sources | These are marked as private in the curated list. You switch the source on and add your own token. |
+
+Notes:
+
+- Only GitHub (github.com) is supported.
+- Only apps in the `my.` namespace can be installed.
+- Sources are shared by everyone who uses the marketplace in the same Dynatrace environment.
+
+## How to add your own app
+
+The marketplace lists a repository when it meets these requirements. The repository layout beyond that doesn't matter, because what gets installed is the zip that `dt-app` builds.
+
+| Requirement | Why |
+| --- | --- |
+| `app.config.json` (or `app.config.ts`) in the repository root | The scan only looks at the root. |
+| `app.id` in the `my.` namespace, an `app.name` and an `app.version` like `1.2.3` | Only custom apps can be installed. |
+| `app.description` of at most 80 characters | Dynatrace rejects longer ones. |
+| A release tagged `v<version>` with the zip built by `dt-app` attached | The marketplace installs from the newest release that has a `.zip` asset. |
+| Optional: an icon (svg, png or jpg, up to 40 KB), a `LICENSE` and a `README.md` | Shown in the list, and others need to know how they may use your app. |
+
+Steps:
+
+1. Build your app with `dt-app` and publish the zip as a GitHub release tagged `v<version>`.
+2. (Recommended) Run the check action in your release workflow and attach the `marketplace-manifest.json` it writes to the release. The marketplace then shows a check mark next to the release.
+3. Make the repository available to others: public, or private with access given to the people who should install it.
+4. People add your repository (or your organisation) as a source. For a listing in the curated list, ask the maintainers through the [sources repository](https://github.com/360Performance/dynatrace-community-marketplace-sources).
+
+A release workflow example, with the check action:
+
+```yaml
+- uses: actions/setup-node@v7
+  with:
+    node-version: "24"
+- uses: 360Performance/dynatrace-community-marketplace/.github/actions/validate-app@<latest release tag>
+  with:
+    tag: ${{ github.ref_name }}
+    build: "true"
+# ...build the zip, then attach it together with the manifest:
+- run: gh release create "$GITHUB_REF_NAME" out/*.zip marketplace-manifest.json --generate-notes
+  env:
+    GH_TOKEN: ${{ github.token }}
+```
+
+The [Cost Explorer](https://github.com/360Performance/dynatrace-cost-explorer) repository uses this setup and is a working example.
+
+## Contributing and licence
+
+Contributions are welcome. The marketplace is source-available under the [PolyForm Shield License 1.0.0](https://github.com/360Performance/dynatrace-community-marketplace/blob/main/LICENSE). You may use, change and share it, but you may not use it to provide a product or service that competes with it or with products 360Performance offers using it.
