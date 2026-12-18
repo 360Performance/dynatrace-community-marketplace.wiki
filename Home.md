@@ -83,7 +83,7 @@ A release workflow example, with the check action:
 ```
 ## Getting your Apps or Apps Collection added to the curated sources
 
-If you are maintaining an app and want to add it to the curated list of sources please take a look at this repo and open a pull request.
+If you are maintaining an app and want to add it to the curated list of sources please take a look at [this repository](https://github.com/360Performance/dynatrace-community-marketplace-sources) and open a pull request.
 Once that has been approved your source will be used and visible for the community.
 
 ## Contributing and licence
