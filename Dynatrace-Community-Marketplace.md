@@ -46,6 +46,10 @@ Which apps you can see depends on where their repositories are.
 If the maintainer of an App has not yet made it available to the public it does not show up in the install list even though you might have added the source for this app. In such cases you will need an access key which allows you to install the app. This key can be provided by the owner of the app.
 Currently the best way to contact owners is by opening a Issue on the Community Marketplace GitHub Project.
 
+[![Request App Access](https://img.shields.io/badge/Request_App_Access-2ea44f?style=for-the-badge)](https://github.com/360Performance/dynatrace-community-marketplace/issues/new?template=request-private-app-access.yml)
+
+The button opens the issue form for access requests. Never put a token or other secret into the issue.
+
 ## How to add your own app
 
 The marketplace lists a repository (location hast to be configured in sources) when it meets these requirements. The repository layout beyond that doesn't matter, because what gets installed is the zip that `dt-app` builds.
