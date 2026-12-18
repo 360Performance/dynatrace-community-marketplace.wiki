@@ -99,6 +99,10 @@ A release workflow example, with the check action:
 If you are maintaining an app and want to add it to the curated list of sources please take a look at [this repository](https://github.com/360Performance/dynatrace-community-marketplace-sources) and open a pull request.
 Once that has been approved your source will be used and visible for the community.
 
+Not sure how to do that, or you would rather ask the maintainers to add it? Open a listing request with the button below. It opens the issue form for getting an app listed.
+
+[![Request Listing](https://img.shields.io/badge/Request_Listing-2ea44f?style=for-the-badge)](https://github.com/360Performance/dynatrace-community-marketplace/issues/new?template=list-an-app.yml)
+
 ## Contributing and licence
 
 Contributions are welcome. The marketplace is source-available under the [PolyForm Shield License 1.0.0](https://github.com/360Performance/dynatrace-community-marketplace/blob/main/LICENSE). You may use, change and share it, but you may not use it to provide a product or service that competes with it or with products 360Performance offers using it.
