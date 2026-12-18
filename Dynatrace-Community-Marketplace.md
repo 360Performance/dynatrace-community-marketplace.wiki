@@ -1,4 +1,3 @@
-# Community Marketplace
 
 The Community Marketplace is a Dynatrace app that installs, updates and uninstalls other community-provided Dynatrace apps. It lets the Dynatrace community share apps with each other, without everyone having to build them from source or passing around release bundles.
 
