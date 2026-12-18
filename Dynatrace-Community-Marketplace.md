@@ -22,14 +22,13 @@ It was started by [360Performance](https://360performance.net) and is open to al
 
 ## What it provides
 
-- **Sources.** You add GitHub organisations, users or single repositories as sources. The marketplace scans them and lists the Dynatrace apps it finds, with icon, description, repository and latest release.
+- **Sources.** You add GitHub organisations, users or single repositories as sources. Sources contain repositories with Dynatrace Apps which follow some guidelines (see below). The marketplace scans them and lists the apps it finds, with icon, description, repository and latest release.
 - **One-click install and update.** An app that is not installed shows **Install**. When a newer release exists, it shows **Update**.
-- **Upload app.** You can also install a `.zip` bundle you have on your computer.
 - **Manage.** The apps installed in your environment, with their version, source and status. You can update them or uninstall them after a confirmation.
 - **Curated list.** A list of sources maintained by hand in the [sources repository](https://github.com/360Performance/dynatrace-community-marketplace-sources). Curated sources are off by default and you switch them on yourself.
 - **Check mark.** A release that carries a `marketplace-manifest.json` has passed the marketplace's checks. This is not a security review, so decide yourself which sources to trust.
 
-## Installing the marketplace
+## Installing the Marketplace
 
 1. Download the zip from the [latest release](https://github.com/360Performance/dynatrace-community-marketplace/releases/latest). Don't unpack it.
 2. In Dynatrace, open **Dynatrace Hub**, go to **Manage** and choose **Upload app**.
@@ -42,9 +41,9 @@ An environment administrator then needs to:
 
 After this first install, the marketplace can update itself: its own repository is added as a curated source. Press  **Update** if a new release of the marketplace shows up. The [README](https://github.com/360Performance/dynatrace-community-marketplace#readme) has the details.
 
-## How to get access to the apps
+## How to get Access to Apps
 
-Which apps you can see depends on where their repositories are.
+Which apps you can see depends on where their repositories are and if they can be scanned.
 
 | App repository | What you need |
 | --- | --- |
@@ -52,7 +51,7 @@ Which apps you can see depends on where their repositories are.
 | **Public** on GitHub | Add the organisation, user or repository as a source, or switch on a curated source. A GitHub access token is generally not required but if you have an access token all repositories within an organisation will be scanned - even private ones.|
 | **Private** on GitHub | The owner has to give you access to the repository. Add it as a source together with a GitHub access token that can read it. If the app maintainer decides to limit access to their repository you need to request a token from them (e.g. for beta test access or early access. |
 
-### Requesting Access to private Apps
+### Requesting Access to Private Apps
 
 If the maintainer of an App has not yet made it available to the public it does not show up in the install list even though you might have added the source for this app. In such cases you will need an access key which allows you to install the app. This key can be provided by the owner of the app.
 Currently the best way to contact owners is by opening a Issue on the Community Marketplace GitHub Project.
@@ -61,7 +60,7 @@ Currently the best way to contact owners is by opening a Issue on the Community 
 
 The button opens the issue form for access requests. Never put a token or other secret into the issue.
 
-## How to add your own app
+## How to Add Your Own App
 
 The marketplace lists a repository (location hast to be configured in sources) when it meets these requirements. The repository layout beyond that doesn't matter, because what gets installed is the zip that `dt-app` builds.
 
@@ -95,7 +94,7 @@ A release workflow example, with the check action:
   env:
     GH_TOKEN: ${{ github.token }}
 ```
-## Getting your Apps or Apps Collection added to the curated sources
+## Getting your Apps or Apps Collection added to the Curated Sources
 
 If you are maintaining an app and want to add it to the curated list of sources please take a look at [this repository](https://github.com/360Performance/dynatrace-community-marketplace-sources) and open a pull request.
 Once that has been approved your source will be used and visible for the community.
